@@ -1,4 +1,4 @@
-# World of Warcraft (Battle.net) through Lutris; everything else is commented out.
+# Steam (client + Proton, games in ~/.local/share/Steam) and Lutris (Battle.net/WoW).
 #
 # Install: Lutris -> search "Battle.net" -> official install script, prefix in
 # ~/Games/battlenet (~/Games is persisted by impermanence.nix). Lutris fetches
@@ -11,14 +11,14 @@
     programs = {
       gamemode.enable = true;
       # gamescope.enable = true;
-      # steam = {
-      #   enable = true;
-      #   package = pkgs.steam.override {extraEnv.MANGOHUD = true;};
-      #   protontricks.enable = true;
-      #   gamescopeSession.enable = true;
-      #   extest.enable = true;
-      #   extraCompatPackages = with pkgs; [proton-ge-bin];
-      # };
+      steam = {
+        enable = true;
+        package = pkgs.steam.override {extraEnv.MANGOHUD = true;};
+        protontricks.enable = true;
+        gamescopeSession.enable = true;
+        extest.enable = true;
+        extraCompatPackages = with pkgs; [proton-ge-bin];
+      };
     };
 
     environment.systemPackages = with pkgs; [
@@ -61,15 +61,14 @@
       ".local/share/lutris" # library db, runners, DXVK versions
       ".config/lutris" # game configs, runner settings
       ".local/share/umu" # Proton runtime used by Lutris' umu runners (~1 GB)
-      # GE-Proton downloaded by Lutris; the prefix's system32 links into it, so
-      # losing it on reboot breaks the prefix (wine: failed to open umu.exe)
-      ".local/share/Steam/compatibilitytools.d"
-
-      # ".local/share/Steam"
+      # .local/share/Steam below also holds compatibilitytools.d: GE-Proton
+      # downloaded by Lutris; the prefix's system32 links into it, so losing it
+      # on reboot breaks the prefix (wine: failed to open umu.exe)
+      ".local/share/Steam" # client, games (steamapps), Proton, compatibilitytools.d
       # ".local/share/osu"
       # ".local/share/aspyr-media"
       # ".config/heroic"
-      # ".steam"
+      ".steam"
 
       # already persisted by albion.nix (a duplicate fails the build):
       # ".local/share/applications"

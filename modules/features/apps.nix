@@ -11,19 +11,19 @@
       spotifast
       localsend
       # teamspeak6-client
-      # ungoogled-chromium
-      vesktop
+      ungoogled-chromium
+      # vesktop
       webcord-vencord
       wl-clipboard
       via
       # libreoffice
       # freecad
       # mission-planner
-      kdePackages.kdenlive
+      # kdePackages.kdenlive
       # phoronix-test-suite
       # blender
 
-      rustdesk
+      # rustdesk
     ];
 
     persist.user.directories = [
