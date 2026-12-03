@@ -50,6 +50,7 @@ vim.lsp.enable({
   'texlab',
   'bashls',
   'jdtls',
+  'tinymist',
 })
 
 vim.diagnostic.config({

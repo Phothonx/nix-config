@@ -45,6 +45,7 @@
               rust
               toml
               tsx
+              typst
               typescript
               vim
               vimdoc
@@ -84,6 +85,7 @@
         shellcheck # bashls diagnostics
         shfmt # bashls formatting
         jdt-language-server
+        tinymist # typst LSP + typstyle formatter
       ];
     };
   };
