@@ -4,8 +4,6 @@
     pkgs,
     ...
   }: let
-    # theme.nix (Base24) -> noctalia palette roles, selected in config.toml
-    # by [theme] source = "custom", custom_palette = "nix"
     palette = with self.theme; {
       dark = {
         mPrimary = base0E; # purple
@@ -55,16 +53,11 @@
       };
     };
   in {
-    # nixpkgs module: package + systemd user service bound to
-    # graphical-session.target (niri-session starts it), restarted on crash
     programs.noctalia = {
       enable = true;
       systemd.enable = true;
     };
 
-    # Declarative settings as one more *.toml in noctalia's (writable) config
-    # dir, so the settings GUI, plugins and other palettes keep working.
-    # User tmpfiles run at login, after the impermanence bind mounts.
     systemd.user.tmpfiles.users.${config.persist.user.name}.rules = [
       "L+ %h/.config/noctalia/nix.toml - - - - ${./config.toml}"
       "d %h/.config/noctalia/palettes 0755 - - -"

@@ -19,23 +19,16 @@
 
     programs.nix-ld.enable = true;
 
-    # nixpkgs config (allowUnfree, overlays) lives in flake.nix so the single
-    # pkgs instance is shared with packages/ and devshells/. The hosts reuse it
-    # via `nixpkgs.pkgs` (hosts/*/default.nix), so it must not be set here.
-
     nix = {
       registry.self.flake = self;
       channel.enable = false;
 
-      # dedup store paths on a timer rather than auto-optimise-store, which
-      # hardlinks on every store write and slows down every build
       optimise.automatic = true;
 
       settings = {
         experimental-features = ["nix-command" "flakes"];
         builders-use-substitutes = true;
 
-        # keep dev shell / direnv build inputs from being garbage-collected
         keep-outputs = true;
         keep-derivations = true;
 

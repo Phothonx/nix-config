@@ -37,15 +37,13 @@
       ".local/state/spotifast"
       ".config/vlc"
       ".local/share/vlc"
-      ".config/vesktop"
+      # ".config/vesktop"
       ".config/WebCord"
       ".config/localsend"
-      ".config/rustdesk"
+      # ".config/rustdesk"
       ".config/Moonlight Game Streaming Project"
     ];
 
-    # tailscaled's own state (keys, node identity) — system-level, not
-    # per-user. Without this, `sudo tailscale up` has to be redone every boot.
     persist.directories = [
       "/var/lib/tailscale"
     ];

@@ -1,11 +1,7 @@
 {self, ...}: {
   flake.nixosModules.librewolf = {pkgs, ...}: {
-    # prefs + policies are baked into the package (packages/librewolf/)
     environment.systemPackages = [self.packages.${pkgs.stdenv.hostPlatform.system}.librewolf];
 
-    # userChrome.css / userContent.css (themed from theme.nix); link them into every
-    # profile at login (profile dir names are random, so this can't be static).
-    # A profile created during the session gets it on the next login.
     systemd.user.services.librewolf-chrome = {
       description = "Link LibreWolf chrome/ (userChrome.css) into every profile";
       wantedBy = ["default.target"];
@@ -31,7 +27,7 @@
     environment.variables."BROWSER" = "librewolf";
 
     persist.user.directories = [
-      ".config/librewolf" # profiles (LibreWolf follows XDG, not ~/.librewolf)
+      ".config/librewolf"
       ".cache/librewolf"
     ];
   };

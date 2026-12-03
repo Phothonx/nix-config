@@ -16,17 +16,13 @@
       configDir = "${home}/.config/syncthing";
       openDefaultPorts = true; # 22000/tcp+udp (sync), 21027/udp (discovery)
 
-      # GUI login (see header). Password comes from the secret; username here.
       guiPasswordFile = config.age.secrets.syncthing-gui-pw.path;
       settings.gui.user = user;
 
-      # GUI-managed devices/folders (see header): do NOT let a rebuild wipe them.
       overrideDevices = false;
       overrideFolders = false;
     };
 
-    # The synced dirs (Documents, Pictures, …) are already persisted by the
-    # impermanence defaults; only Syncthing's own state needs adding.
     persist.user.directories = [
       ".config/syncthing"
       ".local/share/syncthing"

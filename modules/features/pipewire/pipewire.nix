@@ -88,8 +88,6 @@
                 "audio.channels" = 2;
                 "audio.position" = ["FL" "FR"];
                 "audio.rate" = 48000;
-                # Built-in output is only 1009, but a USB DAC can outrank 2000,
-                # so keep this above anything ALSA is likely to assign.
                 "priority.session" = 3000;
               };
               "playback.props" = {
