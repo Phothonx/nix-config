@@ -45,6 +45,10 @@
       };
     };
 
+    system.extraDependencies =
+      map (shell: shell.inputDerivation)
+      (builtins.attrValues self.devShells.${pkgs.stdenv.hostPlatform.system});
+
     documentation.man.cache.enable = true;
     documentation.dev.enable = true;
 
