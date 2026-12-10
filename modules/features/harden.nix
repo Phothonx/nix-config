@@ -1,12 +1,12 @@
-# Host hardening (Lynis-driven), imported by both hosts. Only native NixOS
-# options — no extra agents or scanners to maintain. Everything is mkDefault so
-# a host can override any single value without a module-merge conflict.
+# Host hardening (Lynis-driven). Only native NixOS options — no extra agents
+# or scanners to maintain. Everything is mkDefault so a host can override any
+# single value without a module-merge conflict.
 #
 # Deliberately NOT set, despite Lynis asking:
 #   kernel.modules_disabled=1        — would block module loading until reboot;
 #                                      breaks activating a config that needs a
 #                                      new kernel module.
-#   net.ipv4.conf.all.forwarding=0   — libvirt NAT networks need it.
+#   net.ipv4.conf.all.forwarding=0   — Docker and tailscale need it.
 #   net.ipv4...rp_filter=1 (strict)  — wg-quick policy routing (jnms VPN)
 #                                      can drop packets under strict
 #                                      reverse-path filtering; loose (2) is safe.
@@ -15,8 +15,7 @@
   flake.nixosModules.harden = {lib, ...}: {
     # Lynis only detects legacy iptables; the NixOS firewall was active all
     # along. nftables is the modern backend and is what Lynis looks for.
-    # libvirt (avalon) and wg-quick both handle the nftables backend natively;
-    # if a NAT'd VM ever loses network, override with lib.mkForce false there.
+    # wg-quick and tailscale both handle the nftables backend natively.
     networking.nftables.enable = lib.mkDefault true;
 
     # Rarely-used network protocols with a history of vulnerabilities.

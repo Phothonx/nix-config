@@ -1,35 +1,19 @@
 {
   flake.nixosModules.apps = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
-      # evemu
       vlc
       loupe
       imv
-      # audacity
-      # bitwarden-desktop
-      # spotify
       spotifast
       localsend
-      # teamspeak6-client
       ungoogled-chromium
-      # vesktop
       webcord-vencord
       wl-clipboard
       via
-      # libreoffice
-      # freecad
-      # mission-planner
-      # kdePackages.kdenlive
-      # phoronix-test-suite
-      # blender
-
-      # rustdesk
     ];
 
     persist.user.directories = [
       ".config/chromium"
-      ".config/Bitwarden"
-      ".config/spotify"
       ".config/spotifast"
       ".local/share/spotifast"
       ".cache/spotifast"
@@ -37,10 +21,8 @@
       ".local/state/spotifast"
       ".config/vlc"
       ".local/share/vlc"
-      # ".config/vesktop"
       ".config/WebCord"
       ".config/localsend"
-      # ".config/rustdesk"
       ".config/Moonlight Game Streaming Project"
     ];
 

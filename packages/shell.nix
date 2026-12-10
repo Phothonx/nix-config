@@ -25,9 +25,6 @@
               --suffix PATH : ${python3.withPackages (p: [p.claude-agent-sdk])}/bin
           '';
         })
-        # opencode
-        # opencode-desktop
-        # opencode-claude-auth
 
         # CLI Tools
         dtach
@@ -51,7 +48,6 @@
         p7zip
         unp
         tree
-        # unrar
         wev
         just
         yt-dlp
@@ -73,7 +69,6 @@
         wakeonlan
 
         # Secu
-        # vulnix
         lynis
         veracrypt
         kryptor

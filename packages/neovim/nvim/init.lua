@@ -3,6 +3,7 @@ vim.g.maplocalleader = ";"
 
 require("config.options")
 require("config.ts")
+require("config.direnv")
 require("config.lsp")
 require("config.keymaps")
 

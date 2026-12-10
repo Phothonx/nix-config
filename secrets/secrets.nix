@@ -12,10 +12,6 @@ in {
   "user/thor_config.age".publicKeys = recovery ++ users ++ systems;
   "user/codeberg_config.age".publicKeys = recovery ++ users ++ systems;
   "user/ssh_config.age".publicKeys = recovery ++ users ++ systems;
-  "user/id_ed25519_enseirb.age".publicKeys = recovery ++ users ++ systems;
-  "user/id_ed25519_thor.age".publicKeys = recovery ++ users ++ systems;
-  "user/id_ed25519_github.age".publicKeys = recovery ++ users ++ systems;
-  "user/id_ed25519_codeberg.age".publicKeys = recovery ++ users ++ systems;
 
   "selfhosted/syncthing-gui-pw.age".publicKeys = recovery ++ users ++ systems;
 

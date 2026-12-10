@@ -24,7 +24,6 @@
         "input"
         "uinput"
         "dialout"
-        "libvirtd"
       ];
     };
 

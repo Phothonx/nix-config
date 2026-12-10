@@ -24,11 +24,6 @@
 
         underline_hyperlinks = "always";
 
-        # input_delay = 8;
-        # repaint_delay = 2;
-        # sync_to_monitor = false;
-        # wayland_enable_ime = false;
-
         cursor = base07;
         cursor_text_color = "background";
         cursor_shape = "beam";
